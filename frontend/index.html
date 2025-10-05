@@ -8,13 +8,14 @@
       const currentHost = window.location.hostname;
       if (currentHost.includes('replit.dev') && currentHost.includes('-00-')) {
         const parts = currentHost.split('.');
-        parts[0] = parts[0].replace(/^(\d+-)/, '') + '-8000';
-        window.__API__ = 'https://' + parts.join('.');
+        const baseId = parts[0].replace(/^\d+-/, '');
+        window.__API__ = 'https://' + baseId + '-8000.' + parts.slice(1).join('.');
       } else if (currentHost.includes('replit.app') || currentHost.includes('repl.co')) {
         window.__API__ = window.location.origin;
       } else {
         window.__API__ = 'http://localhost:8000';
       }
+      console.log('API URL:', window.__API__);
     </script>
   </head>
   <body class="bg-slate-50">
