@@ -12,11 +12,6 @@ function Gauge({ score=0 }) {
         <RadialBar dataKey="value" cornerRadius={8} />
       </RadialBarChart>
       <div className="text-3xl font-semibold -mt-8">{Math.round(score)}</div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="md:col-span-2"><Heatmap data={heatmap} /></div>
-        <div><ConsistencyTable assets={assets} /></div>
-      </div>
-
       <div className="text-sm text-slate-500">Brand Health Score (0–850)</div>
     </div>
   )

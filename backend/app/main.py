@@ -1,5 +1,7 @@
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import List, Dict, Optional
 from datetime import datetime, date
@@ -8,8 +10,17 @@ import pandas as pd
 import numpy as np
 import json
 import os
+import math
 
 app = FastAPI(title="Brand Health Dashboard API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 DATA = {
     "assets": None,  # pd.DataFrame
@@ -295,7 +306,7 @@ def usage_heatmap(top:int=5, weeks:int=10):
     cols = []
     for ws in week_starts:
         yw = (int(ws.isocalendar().year), int(ws.isocalendar().week))
-        cols.append({"label": f\"{yw[0]}-W{yw[1]:02d}\", "year": yw[0], "week": yw[1]})
+        cols.append({"label": f"{yw[0]}-W{yw[1]:02d}", "year": yw[0], "week": yw[1]})
     u["metric"] = u["views"] + 2*u["downloads"]
     pivot = u.groupby(["asset_id","year","week"])["metric"].sum().reset_index()
     # pick top assets by total metric
@@ -330,3 +341,7 @@ def color_consistency_debug(asset_id:str):
         ref = [p["L"], p["a"], p["b"]]
         dists.append({"ref": ref, "deltaE": ciede2000(mean_lab, ref) if mean_lab else None})
     return {"asset_id": asset_id, "brand": brand, "mean_lab": mean_lab, "palette_dists": dists}
+
+STATIC_DIR = os.path.join(ROOT, "..", "frontend", "dist")
+if os.path.exists(STATIC_DIR):
+    app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
