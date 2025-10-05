@@ -1,0 +1,6 @@
+id,title,path,brand_family,created_at,updated_at,width,height,mime,thumbnail_url,rights_holder,license_type,expiry_date,tags_json
+a1,Hero Banner Summer,/campaigns/2025/summer,BrandA,2025-05-01,2025-05-20,1920,1080,image/jpeg,,Acme Inc,royalty_free,2026-01-01,"[""hero"",""banner""]"
+a2,Logo Primary,/brand/identity,BrandA,2024-12-01,2025-06-10,512,512,image/png,,Acme Inc,royalty_free,,"[""logo""]"
+a3,Event Poster,/events/2025/q2,BrandB,2025-03-01,2025-03-15,1080,1350,image/jpeg,,,"",2025-10-25,"[""poster"",""event""]"
+a4,Social Tile 01,/social/2025/ig,BrandA,2025-08-10,2025-08-12,1080,1080,image/jpeg,,Acme Inc,rights_managed,2025-10-10,"[""social""]"
+a5,Product Shot Red,/products/shots,BrandB,2025-07-05,2025-07-06,1600,1200,image/jpeg,,Acme Inc,royalty_free,2026-06-01,"[""product""]"
